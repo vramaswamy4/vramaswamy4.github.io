@@ -24,7 +24,7 @@ const edges: DEdge[] = [
 ---
 
 <ArchDiagram
-  title="Flagdown service architecture: browsers talk to the API gateway, which calls the trip, driver and payment services over gRPC; all four exchange events and commands through RabbitMQ."
+  title="Flagdown service architecture: browsers talk to the API gateway, which calls the trip and driver services over gRPC; they exchange events and commands with the payment service through RabbitMQ."
   width={930}
   height={500}
   nodes={nodes}

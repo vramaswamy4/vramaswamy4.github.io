@@ -38,52 +38,52 @@
       "stack": "Python, Flask, SQLAlchemy, PostgreSQL, React 19, Capacitor, Stripe, Twilio, Render, AWS S3, pytest, Playwright",
       "bullets": [
         {
-          "lead": "Took a booking and payments platform from idea to production in 15 months:",
-          "rest": "a Flask/PostgreSQL API (633 endpoints, 127 models), a React 19 front end and Capacitor mobile apps, now live on web, iOS and Android."
+          "lead": "Designed and shipped a booking and payments platform from first sketch to live apps:",
+          "rest": "web, iOS and Android, as one deliberate monolith so it could ship fast. Learned what that choice costs when every part fails together."
         },
         {
-          "lead": "Designed one availability engine for every booking surface",
-          "rest": "(public site, admin calendar, waitlist) so they can never disagree about a free slot; a constant 5 queries per month view, pinned by tests; published on GitHub."
+          "lead": "Unified how every booking screen decides which times are free:",
+          "rest": "one engine for the public site, calendar and waitlist, handling time zones, daylight saving and rosters. Learned that only shared logic stays consistent."
         },
         {
-          "lead": "Eliminated double bookings under concurrent load:",
-          "rest": "reproduced the race with a k6 load test, then serialized all five booking write paths with PostgreSQL advisory locks keyed per branch and day."
+          "lead": "Stopped two customers from booking the same slot at once:",
+          "rest": "reproduced the race with a load test, then locked each booking write per branch and day in PostgreSQL. Learned to prove a bug exists before trusting a fix."
         },
         {
-          "lead": "Made Stripe payments safe to retry:",
-          "rest": "Connect, Billing and Terminal (card readers, Tap to Pay on iPhone and Android) with replay-safe webhooks and exactly-once guards, so a duplicate event cannot charge twice."
+          "lead": "Prevented Stripe's resent events from recording a payment twice:",
+          "rest": "put the once-only check inside each money function, backed by unique indexes, across Connect, Billing and Terminal. Learned that a rule callers must remember gets forgotten."
         },
         {
-          "lead": "Cut the booking-flow read from nine sequential queries to one",
-          "rest": "(about 0.8 s cold before) with request-scoped memoization and a commit-invalidated cache; query-budget tests fail the build if the count grows."
+          "lead": "Cut the booking page from nine queries in a row to one:",
+          "rest": "request-scoped caching cleared on commit, and tests that fail if the count grows. Learned to measure, then lock the gain in with a test."
         },
         {
-          "lead": "Made tenant isolation impossible to skip:",
-          "rest": "an AST audit fails the test suite on any unguarded route, so a cross-tenant read cannot reach production; JWT with revocation, TOTP, passkeys and RBAC."
+          "lead": "Made tenant access checks impossible to skip, closing off cross-tenant leaks:",
+          "rest": "an audit fails the tests on any unguarded route, alongside passkeys, TOTP and role-based permissions. Learned to make the safe path the only path."
         },
         {
-          "lead": "Replaced review-time policing with 22 custom build guards",
-          "rest": "that fail the build on secrets in logs, schema/migration drift, error-contract violations and stale documentation, so a standard cannot be broken silently."
+          "lead": "Turned written coding standards into checks that break the build:",
+          "rest": "secrets in logs, schema drift and stale docs now fail automatically, even when AI agents write the code. Learned to save review for what a machine can't check."
         },
         {
-          "lead": "Built the test infrastructure behind 8,500+ automated tests",
-          "rest": "(pytest on real PostgreSQL with an isolated database per run, Vitest, Playwright at desktop, phone and iOS-WebKit sizes with axe checks), so every release ships from green."
+          "lead": "Built the tests that prove every release still books and takes payments:",
+          "rest": "a fresh PostgreSQL database per run, plus Playwright at desktop, phone and iOS sizes. Learned to make the test suite the release gate."
         },
         {
-          "lead": "Run production:",
-          "rest": "blocking pre-deploy migrations, a full staging mirror, nightly off-platform backups with a verified restore, and Sentry keyed by commit, so every change is rehearsed on staging and every backup is known to restore."
+          "lead": "Protected production against bad migrations and data loss:",
+          "rest": "migrations block the deploy, a full staging mirror rehearses each change, and nightly backups go off-platform. Learned a backup only counts once restored."
         },
         {
-          "lead": "Collapsed eleven hand-rolled send loops into one notification module",
-          "rest": "covering email, SMS, WhatsApp (34 Meta-approved templates) and push (APNs, FCM), so every message goes through the same policy and executor."
+          "lead": "Replaced eleven separate send loops with one notification module:",
+          "rest": "one policy and one sender for email, SMS, WhatsApp and push. Learned that duplicated logic drifts, and one path is easier to trust and change."
         },
         {
-          "lead": "Shipped the iOS and Android apps from the same React codebase",
-          "rest": "through Capacitor, with native Tap to Pay, push notifications, passkeys and barcode scanning, so one codebase serves three clients."
+          "lead": "Shipped iOS and Android apps without maintaining three codebases:",
+          "rest": "reused the React code through Capacitor and added native Tap to Pay and push. Learned where shared code ends and native work starts."
         },
         {
-          "lead": "Ran several AI coding agents concurrently on one codebase",
-          "rest": "and kept it safe by governing them with a 650-line standards document, 76 dated architecture decisions, a claim log, a pre-push hook and machine-checked invariants."
+          "lead": "Kept parallel AI coding agents from colliding in one codebase:",
+          "rest": "built a harness of written standards, dated decisions, a claim log and a pre-push hook. Learned that better models mean more to automate, not more to trust."
         }
       ]
     },
@@ -99,12 +99,12 @@
       "stack": "",
       "bullets": [
         {
-          "lead": "Delivered the investor-facing website end to end",
-          "rest": "with the founding team, from content structure to the live domain."
+          "lead": "Delivered the founding team's investor-facing website end to end:",
+          "rest": "from content structure to the live domain. Learned to turn a non-technical team's goals into a working product."
         },
         {
-          "lead": "Set up the company's technical operations,",
-          "rest": "including business email and DNS records, and handled ongoing updates."
+          "lead": "Set up the company's business email and DNS records",
+          "rest": "and handled ongoing updates. Learned the operational basics a small company depends on."
         }
       ]
     },
@@ -120,12 +120,12 @@
       "stack": "",
       "bullets": [
         {
-          "lead": "Promoted through four levels to Lead within a year,",
-          "rest": "one of eight leads running the public labs and help desk for 50+ student technicians on 100+ tickets a day, at 29 hours a week while a full-time student."
+          "lead": "Promoted through four levels to Lead within a year, keeping a busy help desk running:",
+          "rest": "one of eight leads over 50+ student technicians, at 29 hours a week while studying full time. Learned to triage, delegate and teach."
         },
         {
-          "lead": "Trained and onboarded new student technicians",
-          "rest": "and was the first point of contact for support tickets, resolving or escalating each one."
+          "lead": "Trained new technicians to be useful quickly on a high-turnover team:",
+          "rest": "onboarded them and handled first-contact tickets. Learned to explain a system simply enough that someone else can act on it."
         },
         {
           "lead": "Featured by UW–Madison Libraries",
@@ -147,24 +147,24 @@
       "stack": "Go, gRPC, RabbitMQ, Kafka, Redis, MongoDB, Kubernetes, Prometheus, Grafana, OpenTelemetry, Next.js",
       "bullets": [
         {
-          "lead": "Built five Go microservices and a Next.js front end on Kubernetes,",
-          "rest": "with gRPC where the caller needs an answer, RabbitMQ where it only needs to announce an event, and WebSockets for live rider and driver updates."
+          "lead": "Built five Go microservices to learn how a system survives partial failure:",
+          "rest": "gRPC when the caller needs an answer, RabbitMQ when it only announces, all on Kubernetes. Learned to pick each link by the caller's need."
         },
         {
-          "lead": "Made the driver service stateless",
-          "rest": "by streaming positions through Kafka (keyed by driver ID) into an idempotent consumer that keeps a Redis geo index, so nearest-driver matching is one GEOSEARCH on any replica."
+          "lead": "Moved driver locations out of service memory so matching could scale out:",
+          "rest": "positions stream through Kafka into a Redis geo index, so any replica finds the nearest driver in one query. Learned to move state out before scaling out."
         },
         {
-          "lead": "Made message handling crash-safe:",
-          "rest": "durable queues, acks after the work, backoff retries, dead-lettering and idempotent handlers, verified by a chaos test that kills a pod mid-ride and asserts no double-processing."
+          "lead": "Made rides survive a service crash without losing or repeating work:",
+          "rest": "durable queues, late acks, dead-lettering and idempotent handlers, proven by a chaos test that kills a pod mid-ride. Learned to test reliability, not claim it."
         },
         {
-          "lead": "Made every ride traceable end to end:",
-          "rest": "Prometheus metrics and a provisioned Grafana dashboard on every service, with OpenTelemetry context carried through gRPC metadata and RabbitMQ headers."
+          "lead": "Made a ride's time visible across every queue and service:",
+          "rest": "Prometheus, Grafana and OpenTelemetry traces carried through gRPC and RabbitMQ headers. Learned a trace dies at the first queue unless carried."
         },
         {
-          "lead": "Built a live operations map",
-          "rest": "(MapLibre GL, deck.gl) with streaming driver positions, an H3 demand heatmap and trip replay by seeking the Kafka log by timestamp, fed by a fleet simulator on OSRM routes."
+          "lead": "Built a live operations map with trip replay:",
+          "rest": "MapLibre and deck.gl with an H3 demand heatmap, replaying trips by seeking the Kafka log. Learned to reuse a log as history instead of adding a store."
         }
       ]
     },
@@ -180,40 +180,40 @@
       "stack": "Python, Django 5.2, PostgreSQL, gpt-oss on Groq, htmx, pytest, Docker, Terraform, Google Cloud Run, GitHub Actions, PayPal",
       "bullets": [
         {
-          "lead": "Recovered my 2022 high-school Django app and rebuilt it on Django 5.2:",
-          "rest": "five apps and 217 tests at 95% coverage in CI on SQLite and PostgreSQL, from 770 lines with no tests and 65 audited defects, so both main flows work end to end for the first time."
+          "lead": "Rebuilt a 2022 app with no tests and 65 audited defects until both main flows worked:",
+          "rest": "five Django 5.2 apps with tests in CI on SQLite and PostgreSQL. Learned to begin a rebuild with an honest audit."
         },
         {
-          "lead": "Built an LLM study planner that cannot invent a plan:",
-          "rest": "code computes the calendar and valid ids, an open-weights model (gpt-oss-120b, OpenAI-compatible API) returns schema-validated JSON, and code checks every plan with one corrective retry; a 24-case eval suite across three models drove a prompt fix (clean plans 62% → 88%) and the model choice."
+          "lead": "Built an LLM study planner that can't invent dates or topics:",
+          "rest": "code computes dates and valid ids, the model returns schema-checked JSON, and evals chose the prompt and model. Learned to design so a model can't be wrong unnoticed."
         },
         {
-          "lead": "Made the token ledger impossible to corrupt from application code:",
-          "rest": "a check constraint on the balance and unique indexes so each purchase credits once and each enrolment debits once, with an audit command that proves balance equals ledger."
+          "lead": "Stopped token balances drifting from the purchases behind them:",
+          "rest": "the database enforces it with a check constraint and unique indexes, plus a balance audit. Learned to put invariants where application bugs can't reach."
         },
         {
-          "lead": "Moved payment trust to the server (PayPal Orders v2):",
-          "rest": "the server creates and captures the order and verifies amount, currency, status and reference before crediting, with idempotency keys and a reconcile command; tested against a fake API over httpx.MockTransport."
+          "lead": "Stopped trusting the browser to confirm payments:",
+          "rest": "the server captures the PayPal order and verifies amount, currency and status before crediting. Learned never to let the client decide what was paid."
         },
         {
-          "lead": "Locked every page behind a permission-matrix test",
-          "rest": "of each URL against each role that fails when a new URL is added without a rule; POST-only state changes, and uploads type- and content-checked and stored privately."
+          "lead": "Made it impossible to ship a page without an access rule:",
+          "rest": "a test of every URL against every role fails on any URL with no rule; state changes are POST- only. Learned to make missing security fail loudly."
         },
         {
-          "lead": "Put the whole GCP deployment in Terraform with remote versioned state",
-          "rest": "and a read-only weekly terraform plan in CI, under the same keyless GitHub Actions identity, that fails on drift and posts the plan; applies stay manual by design."
+          "lead": "Caught cloud console changes drifting from the Terraform code:",
+          "rest": "versioned remote state and a weekly read-only terraform plan in CI that fails on drift. Learned to detect drift rather than assume it away."
         },
         {
-          "lead": "Deployed to Google Cloud Run with Neon Postgres, all in Terraform,",
-          "rest": "with keyless CD from GitHub Actions through Workload Identity Federation: build, migrate job, deploy, smoke test; a scheduled nightly reset keeps the public demo clean."
+          "lead": "Deployed to Cloud Run with no long-lived keys:",
+          "rest": "Cloud Run and Neon Postgres in Terraform, deployed from GitHub Actions via Workload Identity. Learned to treat infrastructure as reviewable code."
         },
         {
-          "lead": "Pinned list-page cost with query-budget tests",
-          "rest": "(same query count at 2 rows and 10); the 2022 code ran 72 queries to render 12 classes."
+          "lead": "Fixed a page that ran 72 queries to render 12 classes:",
+          "rest": "removed the N+1s and pinned the cost with tests that expect the same count at 2 rows and 10. Learned to make performance a test, not a hope."
         },
         {
-          "lead": "Replaced three CSS frameworks and seven copied style blocks with one owned design system",
-          "rest": "(light and dark, accessible forms, responsive tables) and htmx where it removes a page load."
+          "lead": "Replaced three CSS frameworks and seven copied style blocks with one design system:",
+          "rest": "light and dark, with htmx where it saves a reload. Learned that consistency comes from one source, not discipline."
         }
       ]
     },
@@ -229,16 +229,16 @@
       "stack": "Python, gRPC, Kafka, Cassandra, Spark, HDFS, BigQuery, Docker",
       "bullets": [
         {
-          "lead": "Built a replicated gRPC lookup service that survives a container failure,",
-          "rest": "with LRU-cached HTTP front-ends, and a SQL to HDFS Parquet pipeline (WebHDFS, PyArrow) that keeps serving through DataNode loss."
+          "lead": "Kept services answering through container and storage-node failures:",
+          "rest": "a replicated gRPC service and an HDFS pipeline that kept serving through DataNode loss. Learned how replication trades cost for availability."
         },
         {
-          "lead": "Streamed MySQL rows through Kafka to HDFS with exactly-once semantics",
-          "rest": "using partition-assigned consumers writing Parquet, and wrote a Cassandra gRPC weather server tuned for write availability."
+          "lead": "Moved database rows to storage without losing or duplicating any:",
+          "rest": "MySQL through Kafka to HDFS exactly once with partition-assigned consumers, plus Cassandra tuned for writes. Learned what exactly-once really costs."
         },
         {
-          "lead": "Analyzed data with Spark",
-          "rest": "RDD, DataFrame and SQL APIs and trained a Spark ML decision tree; built a GCS to Dataform to BigQuery geo pipeline and a multithreaded word-count benchmark across CSV, Parquet and Arrow."
+          "lead": "Analyzed datasets too large for one process with Spark:",
+          "rest": "DataFrames, SQL and Spark ML, a BigQuery pipeline, and a CSV, Parquet and Arrow benchmark. Learned how file format shapes query speed."
         }
       ]
     },
@@ -254,8 +254,8 @@
       "stack": "C++",
       "bullets": [
         {
-          "lead": "Implemented database internals in C++ from scratch,",
-          "rest": "an LRU buffer manager and a heap file manager."
+          "lead": "Implemented a database's memory and disk management in C++:",
+          "rest": "an LRU buffer manager and a heap file manager from scratch. Learned what runs underneath every query."
         }
       ]
     }
