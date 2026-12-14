@@ -16,6 +16,8 @@ const {
 } = Astro.props;
 const fullTitle = title ? `${title} · ${site}` : `${site} · Software Engineer`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// GoatCounter (cookieless, no banner needed). Dashboard: https://<code>.goatcounter.com
+const goatcounter = 'vramaswamy4';
 ---
 
 <!doctype html>
@@ -43,6 +45,30 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         };
         apply();
         document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
+    <script
+      is:inline
+      async
+      src="https://gc.zgo.at/count.js"
+      data-goatcounter={`https://${goatcounter}.goatcounter.com/count`}
+      data-goatcounter-settings='{"no_onload":true}'
+    ></script>
+    <script is:inline>
+      // ClientRouter swaps pages without a full load, so count on every
+      // astro:page-load. ?ref=cv style tags show up as the referrer.
+      (() => {
+        let prev = null;
+        document.addEventListener('astro:page-load', () => {
+          const vars = prev ? { referrer: prev } : {};
+          prev = location.href;
+          let tries = 0;
+          const send = () => {
+            if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(vars);
+            else if (++tries < 25) setTimeout(send, 200);
+          };
+          send();
+        });
       })();
     </script>
     <ClientRouter />
