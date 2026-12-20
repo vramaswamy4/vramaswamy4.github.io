@@ -38,7 +38,7 @@
       "stack": "Python, Flask, SQLAlchemy, PostgreSQL, React 19, Capacitor, Stripe, Twilio, Render, AWS S3, pytest, Playwright",
       "bullets": [
         {
-          "lead": "Designed and shipped a booking and payments platform from first sketch to live apps:",
+          "lead": "Designed and shipped a booking and payments platform from first sketch to apps in both stores:",
           "rest": "web, iOS and Android, as one deliberate monolith so it could ship fast. Learned what that choice costs when every part fails together."
         },
         {
@@ -82,8 +82,8 @@
           "rest": "reused the React code through Capacitor and added native Tap to Pay and push. Learned where shared code ends and native work starts."
         },
         {
-          "lead": "Kept parallel AI coding agents from colliding in one codebase:",
-          "rest": "built a harness of written standards, dated decisions, a claim log and a pre-push hook. Learned that better models mean more to automate, not more to trust."
+          "lead": "Set up AI coding agents to work in parallel on one codebase:",
+          "rest": "a standards doc, dated decisions, a claim log so they don't collide and a pre-push hook so none can deploy. Learned better models mean more to automate, not more to trust."
         }
       ]
     },
