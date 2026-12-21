@@ -2,7 +2,6 @@
   "person": {
     "name": "Vinith Ramaswamy",
     "title": "Software Engineer",
-    "location": "San Jose, CA",
     "email": "vinithramaswamy@gmail.com",
     "phone": "(608) 949-4944",
     "work_auth": "U.S. permanent resident (no sponsorship needed)",
@@ -33,7 +32,7 @@
       "org": "JustBook",
       "note": "Booking and payments SaaS",
       "where": "Johns Creek, GA",
-      "when": "May 2025 – Present",
+      "when": "May 2025 – Dec 2026",
       "href": "/projects/justbook/",
       "stack": "Python, Flask, SQLAlchemy, PostgreSQL, React 19, Capacitor, Stripe, Twilio, Render, AWS S3, pytest, Playwright",
       "bullets": [
