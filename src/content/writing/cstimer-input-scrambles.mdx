@@ -1,0 +1,75 @@
+---
+title: "Three workarounds I deleted by fixing csTimer"
+description: "My drill setup had grown a reload helper, a custom retry button and a habit of deleting fake solves. Each one was covering a bug in the timer I use every day, so I fixed the bugs instead."
+date: 2026-12-21
+draft: false
+---
+
+[csTimer](https://cstimer.net) is the timer most speedcubers keep open in a browser tab, me included. It is open source, maintained by one person, and it takes contributions from outsiders.
+
+## The drills
+
+I'm training for a WCA competition, and most of my practice is drills with strict rules. A PLL or OLL set is "random once": every case comes up exactly once. F2L drills put specific cases into specific slots. If I execute anything other than the algorithm on my sheet, the solve is a DNF and I redo that exact scramble. A script generates each set, and I paste the scrambles into csTimer's **Input** scramble type, several sets a day.
+
+Over a couple of weeks that setup grew three workarounds:
+
+1. A helper that pasted the scramble list back in after every page reload, because I reload to start each new drill with a clean session.
+2. A custom **Retry last** button, because going back to the previous scramble mid-drill didn't behave the way I needed.
+3. A habit of checking each session for fake solves and deleting them, after two identical 4.50s appeared in my main session that I never solved.
+
+Reading that list back, every item was me working around something the timer should handle. A drill only works if every case shows up exactly once: a lost list, a skipped scramble or a fake time quietly breaks it, and a skipped case could be exactly the weak one the drill exists to find. So I went into csTimer's source to fix the causes.
+
+## Bug 1: the pasted list only lived in memory
+
+The pasted scrambles were held in one JavaScript array in `scramble.js`. Nothing saved it, so a reload started with an empty list.
+
+The fix saves the list to the browser's local storage each time a scramble is taken from it, with the current scramble at the front. On page load it is read back once, so you return to the exact scramble you were on. It is cleared when the list runs out or you switch to another scramble type.
+
+**Dead end.** The first version saved the list correctly and still lost it on reload. At start-up csTimer runs `cleanLocalStorage()`, which deletes every storage key not on a short allowlist. My new key wasn't on it. One more line fixed it.
+
+## Bug 2: solving the "last" scramble overwrote the current one
+
+csTimer keeps two scrambles: the current one and the previous one, which **last** shows. Pressing **next** after **last** correctly returns to the current scramble. But finishing a solve always generated a brand-new scramble, even while the previous one was on screen. The scramble waiting behind it was replaced without ever being shown. With random scrambles nobody would notice; with a drill list, one case silently drops out.
+
+The fix: when a solve finishes while the previous scramble is displayed, go back to the current one, exactly as **next** would.
+
+**Dead end.** My first test of this fix said it didn't work. The page was running an old copy of the JavaScript: csTimer installs a service worker for offline use, and the browser had cached the old file. I re-ran every test on a server with caching turned off, on a fresh address, showing each bug on the unchanged code first and then the fix.
+
+## Bug 3: the timer's last result, logged again
+
+My timer is a [QiYi Timer (Xuanwu Edition)](https://www.thecubicle.com/collections/timing-equipment/products/qiyi-timer-xuanwu-edition), a Stackmat-style timer connected to my Mac's mic input with an aux cable and a headphone splitter. csTimer decodes the timer's audio signal: each packet carries a status letter (running, stopped, a hand on a pad, and so on) and the time on the display.
+
+csTimer decides the timer has started partly by noticing the time going up. After a reload, its idea of the previous time is a placeholder zero. So if the timer is still showing its last result, say 4.495, and the first packet isn't marked "stopped", the time appears to have jumped up from zero: the timer must be running. My QiYi never sends "stopped" at all: it sends "running" during a solve and "idle" the rest of the time, even while a result is on the display. So for me, every reload with a result showing did this. The next packet shows the same time, which reads as a stop, and 4.495 is logged as a new solve. Two reloads, two fake 4.50s, each matching the last result left on the display.
+
+The fix only trusts "the time went up" once csTimer has heard a real packet since connecting. An explicit "running" packet still counts at once, so connecting in the middle of a solve still works.
+
+I tested it twice. First on simulated packets, running csTimer's actual decoding and logging functions: on the original code, three kinds of first packet logged a fake time; with the fix, none did. Then with the real timer on my desk, on a local copy of csTimer with a small strip that printed every packet. I stopped a solve at 4.366 and reloaded: the original code logged a second 4.366. On the fixed code the same reload logged nothing, and the next two real solves were each logged once.
+
+## How I tested
+
+csTimer is normally served by PHP, which I didn't have locally, so I rendered its page into a static HTML file and drove it from scripts: paste scrambles, press next and last, run solves with simulated key presses, reload, and check what is on screen and in storage after each step. Every bug was reproduced on the original code before its fix was tested.
+
+## The pull requests
+
+Three small pull requests, one per bug, so each can be reviewed and merged on its own:
+
+- [#579: keep pasted input scrambles across page reloads](https://github.com/cs0x7f/cstimer/pull/579)
+- [#580: don't skip the current scramble after solving the last one](https://github.com/cs0x7f/cstimer/pull/580)
+- [#581: stackmat: don't log the timer's old result after reconnecting](https://github.com/cs0x7f/cstimer/pull/581)
+
+Each one describes the bug, the cause in the code, the fix, and the tests, with a before and after for every case.
+
+## How I worked
+
+I did this with Claude Code as a pair: it read through csTimer's source with me, set up the local copy and ran the scripted tests, and I reviewed every change and the pull request text before anything went out.
+
+## Reflection
+
+**A workaround is a bug report nobody filed.** Each of my three workarounds took a few minutes to build and felt like progress. Together they hid three bugs from everyone else who uses the timer, and from me: I had stopped seeing the problems because I had stopped hitting them. The question I'm keeping is the one that started this: when I build something to get around a tool, is the tool wrong?
+
+**The real device beat my best guess.** Before testing with the timer, my explanation for bug 3 was a hand resting on a pad. The simulation agreed, because I wrote the simulation. Ten minutes with the real timer showed something simpler and worse: my QiYi never sends "stopped" at all, so every reload did it. The fix was the same, but the pull request is far more convincing because it describes what a real timer does instead of what I assumed it does.
+
+**Prove the bug before trusting the fix.** Twice my tests disagreed with the code: once because of the storage allowlist, once because the browser was running stale JavaScript. Both times the habit that caught it was the same: reproduce the bug on the unchanged code first, then show the fix changes that exact result. A fix that passes without a failing "before" hasn't been tested.
+
+**Small is a courtesy.** csTimer has one maintainer. Three tiny, separate changes, each with its own steps and table, ask much less of that person than one bundle with a story attached. I read through the project's merged pull requests before filing, and the ones that got in quickly looked like that: one problem, a clear repro, no rewrites.
+
