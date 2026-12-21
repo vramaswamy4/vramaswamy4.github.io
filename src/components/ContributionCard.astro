@@ -1,0 +1,56 @@
+---
+import PRList from './PRList.astro';
+import type { Contribution } from '../data/openSource';
+
+interface Props {
+  c: Contribution;
+  /** Compact: home-page version, PR titles only. */
+  compact?: boolean;
+}
+const { c, compact = false } = Astro.props;
+const n = c.prs.length;
+---
+
+<article class:list={['contrib', { compact }]} id={c.id} data-reveal>
+  <header>
+    <div class="top">
+      <span class="when">{c.when}</span>
+      <span>{c.language}</span>
+      <span>{n} pull request{n === 1 ? '' : 's'}</span>
+    </div>
+    <h3><a href={c.projectHref} target="_blank" rel="noopener">{c.project} <span aria-hidden="true">↗</span></a></h3>
+    <p class="about">{c.about}</p>
+  </header>
+  <p class="summary">{compact ? c.short : c.summary}</p>
+  <PRList prs={c.prs} detail={!compact} />
+  <div class="links">
+    {c.writeup && (
+      <a class="btn primary" href={c.writeup}>Read the write-up <span class="arrow" aria-hidden="true">→</span></a>
+    )}
+    <a class="btn" href={c.repoHref} target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+
+<style>
+  .contrib {
+    --accent: var(--teal);
+    display: grid;
+    gap: 22px;
+    padding: clamp(26px, 3.4vw, 44px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background:
+      radial-gradient(520px 260px at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+      var(--bg-raise);
+    box-shadow: var(--shadow);
+  }
+  header { display: grid; gap: 10px; }
+  .top { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
+  .when { color: var(--accent); }
+  h3 { font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -0.035em; }
+  h3 a span { font-size: 0.55em; color: var(--muted); vertical-align: 0.35em; }
+  h3 a:hover { color: var(--accent); }
+  .about { color: var(--text-2); margin: 0; font-size: 17px; }
+  .summary { color: var(--text-2); margin: 0; font-size: 16.5px; max-width: 760px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

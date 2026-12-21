@@ -6,6 +6,8 @@ import DispatchHero from '../components/DispatchHero.astro';
 import MatchVisual from '../components/MatchVisual.astro';
 import SkillGrid from '../components/SkillGrid.astro';
 import StackChips from '../components/StackChips.astro';
+import ContributionCard from '../components/ContributionCard.astro';
+import { contributions } from '../data/openSource';
 import justbookShot from '../assets/projects/justbook-home.png';
 import apelevateShot from '../assets/projects/apelevate-home-dark.png';
 import avatar from '../assets/me/avatar.jpg';
@@ -98,6 +100,19 @@ const experience = [
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="open-source">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>Open source</h2>
+        <p>Bugs I found in tools I use, fixed in the project itself. Pull requests are listed with their current review status.</p>
+      </div>
+      <div class="oss">
+        {contributions.slice(0, 2).map((c) => <ContributionCard c={c} compact />)}
+      </div>
+      <a class="all-oss" href="/open-source/" data-reveal>All open source contributions <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -235,6 +250,13 @@ const experience = [
     .card:nth-child(even) .visual { order: 0; }
     .visual { min-height: 240px; }
   }
+
+  .section.tight { padding-top: 0; }
+  .oss { display: grid; gap: 28px; }
+  .all-oss { display: inline-flex; gap: 8px; margin-top: 22px; font-weight: 550; font-size: 15px; color: var(--text); }
+  .all-oss span { color: var(--teal); transition: transform 0.2s ease; }
+  .all-oss:hover { color: var(--teal); }
+  .all-oss:hover span { transform: translateX(4px); }
 
   .alt { background: var(--bg-raise); border-top: 1px solid var(--border); }
   .bg { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 5vw, 72px); align-items: start; }

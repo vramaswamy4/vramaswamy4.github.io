@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import ContributionCard from '../components/ContributionCard.astro';
+import { contributions } from '../data/openSource';
+
+const prCount = contributions.reduce((n, c) => n + c.prs.length, 0);
+---
+
+<Base
+  title="Open source"
+  description="Vinith Ramaswamy's open source contributions, starting with three bug-fix pull requests to csTimer, the most-used open-source speedcubing timer."
+>
+  <section class="wrap page">
+    <span class="eyebrow" data-reveal>Open source</span>
+    <h1 data-reveal style="--d:80ms">Fixes I sent upstream.</h1>
+    <p class="lede" data-reveal style="--d:140ms">
+      Bugs I hit in tools I use, traced to their cause in someone else's code and fixed in the project itself rather than
+      worked around. Each pull request shows its current status.
+    </p>
+    <p class="count" data-reveal style="--d:180ms">
+      {contributions.length} project{contributions.length === 1 ? '' : 's'} · {prCount} pull request{prCount === 1 ? '' : 's'}
+    </p>
+    <div class="list">
+      {contributions.map((c) => <ContributionCard c={c} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page { padding: clamp(130px, 17vw, 190px) 0 clamp(72px, 10vw, 120px); }
+  h1 { font-size: clamp(38px, 6vw, 72px); letter-spacing: -0.04em; margin: 22px 0 22px; }
+  .lede { color: var(--text-2); font-size: 18.5px; max-width: 680px; }
+  .count { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin: 0 0 40px; }
+  .list { display: grid; gap: 28px; max-width: 920px; }
+</style>

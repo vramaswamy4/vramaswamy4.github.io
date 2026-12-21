@@ -7,6 +7,7 @@ const links = [
   { href: '/#work', label: 'Work', active: path.startsWith('/projects') },
   { href: '/about/', label: 'About', active: path.startsWith('/about') },
   { href: '/coursework/', label: 'Coursework', active: path.startsWith('/coursework') },
+  { href: '/open-source/', label: 'Open source', active: path.startsWith('/open-source') },
   ...(posts.length ? [{ href: '/writing/', label: 'Writing', active: path.startsWith('/writing') }] : []),
 ];
 ---
@@ -101,7 +102,16 @@ const links = [
   .sun { display: none; }
   :global([data-theme='light']) .sun { display: block; }
   :global([data-theme='light']) .moon { display: none; }
+  .link { white-space: nowrap; }
   @media (max-width: 520px) {
     .brand span:last-child { display: none; }
+  }
+  /* Narrow phones: the links scroll sideways instead of spilling off the page. */
+  @media (max-width: 720px) {
+    .brand { flex-shrink: 0; margin-right: 8px; }
+    nav { min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 2px; }
+    nav::-webkit-scrollbar { display: none; }
+    .link { padding: 8px 9px; font-size: 14px; }
+    .theme { flex-shrink: 0; }
   }
 </style>

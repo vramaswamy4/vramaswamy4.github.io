@@ -1,0 +1,67 @@
+---
+import { statusLabel, type PullRequest } from '../data/openSource';
+
+interface Props {
+  prs: PullRequest[];
+  /** Show the one-line "what it fixes" under each title. */
+  detail?: boolean;
+}
+const { prs, detail = true } = Astro.props;
+---
+
+<ul class="prs">
+  {prs.map((pr) => (
+    <li>
+      <a href={pr.href} target="_blank" rel="noopener">
+        <span class="num">#{pr.number}</span>
+        <span class="body">
+          <span class="title">{pr.title} <span class="ext" aria-hidden="true">↗</span></span>
+          {detail && <span class="what">{pr.what}</span>}
+        </span>
+        <span class={`status ${pr.status}`}><i aria-hidden="true"></i>{statusLabel[pr.status]}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .prs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .prs li { margin: 0; }
+  .prs a {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 4px 16px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    transition: padding 0.2s ease;
+  }
+  .prs a:hover { padding-left: 6px; }
+  .prs a:hover .title { color: var(--accent); }
+  .num { font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+  .body { display: grid; gap: 2px; min-width: 0; }
+  .title { font-family: var(--font-mono); font-size: 14px; line-height: 1.45; transition: color 0.15s ease; }
+  .ext { color: var(--muted); }
+  .what { color: var(--text-2); font-size: 15px; line-height: 1.5; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    white-space: nowrap;
+    color: var(--text-2);
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+  .status.merged i { background: var(--violet); }
+  .status.closed i { background: var(--muted); }
+  @media (max-width: 640px) {
+    .prs a { grid-template-columns: 48px 1fr; }
+    .status { grid-column: 2; justify-self: start; margin-top: 6px; }
+  }
+</style>

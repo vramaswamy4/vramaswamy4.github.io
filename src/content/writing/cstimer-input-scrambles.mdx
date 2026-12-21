@@ -1,11 +1,27 @@
 ---
-title: "Three workarounds I deleted by fixing csTimer"
-description: "My drill setup had grown a reload helper, a custom retry button and a habit of deleting fake solves. Each one was covering a bug in the timer I use every day, so I fixed the bugs instead."
+title: "Three bug fixes to csTimer, and the workarounds that hid them"
+description: "I opened three bug-fix pull requests to csTimer, the most-used open-source speedcubing timer. Each bug was hiding behind a workaround in my own drill setup: a reload helper, a custom retry button and a habit of deleting fake solves."
 date: 2026-12-21
 draft: false
 ---
 
-[csTimer](https://cstimer.net) is the timer most speedcubers keep open in a browser tab, me included. It is open source, maintained by one person, and it takes contributions from outsiders.
+import PRList from '../../components/PRList.astro';
+import { contributions } from '../../data/openSource';
+export const cstimer = contributions.find((c) => c.id === 'cstimer');
+
+**TL;DR.** On December 21, 2026 I opened three bug-fix pull requests to [csTimer](https://cstimer.net), the timer most speedcubers keep open in a browser tab, me included. It is open source and maintained by one person. Each pull request fixes a bug I had been working around in my own competition-prep drills: a pasted scramble list lost on every reload, a scramble skipped after going back to the last one, and a Stackmat timer's old result logged as a phantom solve after a reload. All three are open and awaiting review.
+
+<PRList prs={cstimer.prs} />
+
+Three small pull requests, one per bug, so each can be reviewed and merged on its own. Each one describes the bug, the cause in the code, the fix, and the tests, with a before and after for every case.
+
+## At a glance
+
+- **Root causes in code I had never read.** Legacy JavaScript: a storage allowlist, the scramble state machine, and the decoder for the timer's audio signal.
+- **Every bug reproduced before every fix.** I showed each bug on the unchanged code before testing its fix. That caught two false results: a local storage allowlist and stale service-worker JavaScript.
+- **Real hardware over my own simulation.** For the Stackmat bug I ran csTimer's real decoding functions on simulated signals, then tested on my own timer. The hardware disproved my hypothesis: my timer never sends a "stopped" signal.
+- **Sized for one maintainer.** Before filing I read the project's merge history: 11 of 19 outside pull requests merged in six months, mostly narrow fixes. So I split the work into three small ones.
+- **Paired with Claude Code.** I reviewed every change and all of the pull request text.
 
 ## The drills
 
@@ -49,16 +65,6 @@ I tested it twice. First on simulated packets, running csTimer's actual decoding
 
 csTimer is normally served by PHP, which I didn't have locally, so I rendered its page into a static HTML file and drove it from scripts: paste scrambles, press next and last, run solves with simulated key presses, reload, and check what is on screen and in storage after each step. Every bug was reproduced on the original code before its fix was tested.
 
-## The pull requests
-
-Three small pull requests, one per bug, so each can be reviewed and merged on its own:
-
-- [#579: keep pasted input scrambles across page reloads](https://github.com/cs0x7f/cstimer/pull/579)
-- [#580: don't skip the current scramble after solving the last one](https://github.com/cs0x7f/cstimer/pull/580)
-- [#581: stackmat: don't log the timer's old result after reconnecting](https://github.com/cs0x7f/cstimer/pull/581)
-
-Each one describes the bug, the cause in the code, the fix, and the tests, with a before and after for every case.
-
 ## How I worked
 
 I did this with Claude Code as a pair: it read through csTimer's source with me, set up the local copy and ran the scripted tests, and I reviewed every change and the pull request text before anything went out.
@@ -71,5 +77,8 @@ I did this with Claude Code as a pair: it read through csTimer's source with me,
 
 **Prove the bug before trusting the fix.** Twice my tests disagreed with the code: once because of the storage allowlist, once because the browser was running stale JavaScript. Both times the habit that caught it was the same: reproduce the bug on the unchanged code first, then show the fix changes that exact result. A fix that passes without a failing "before" hasn't been tested.
 
-**Small is a courtesy.** csTimer has one maintainer. Three tiny, separate changes, each with its own steps and table, ask much less of that person than one bundle with a story attached. I read through the project's merged pull requests before filing, and the ones that got in quickly looked like that: one problem, a clear repro, no rewrites.
+**Small is a courtesy.** csTimer has one maintainer. Three tiny, separate changes, each with its own steps and table, ask much less of that person than one bundle with a story attached. I read through the project's merged pull requests before filing: 11 of the 19 from outside contributors in the last six months had been merged, mostly narrow fixes, and the ones that got in quickly looked like that: one problem, a clear repro, no rewrites.
 
+---
+
+The pull requests are open and awaiting review; I will update their status here and on my [open source page](/open-source/) as they move.

@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import portrait from '../assets/me/portrait.jpg';
 import SkillGrid from '../components/SkillGrid.astro';
 import cv from '../data/cv.json';
+import PRList from '../components/PRList.astro';
+import { contributions } from '../data/openSource';
 
 const coursework = ['Big Data Systems', 'Honors Algorithms', 'Databases', 'Artificial Intelligence', 'Machine Learning', 'Machine Organization'];
 
@@ -108,6 +110,26 @@ const { experience, projects } = cv;
     </div>
   </section>
 
+  <section class="section tight" id="open-source">
+    <div class="wrap">
+      <h2 class="label" data-reveal>Open source</h2>
+      <ol class="roles">
+        {contributions.map((c) => (
+          <li data-reveal>
+            <div class="side"><span class="when">{c.when}</span></div>
+            <div>
+              <h3><a href={c.projectHref} target="_blank" rel="noopener">{c.project} <span aria-hidden="true">↗</span></a></h3>
+              <p class="note">{c.about}</p>
+              <div class="oss-prs"><PRList prs={c.prs} detail={false} /></div>
+              {c.writeup && <a class="more" href={c.writeup}>How I found and fixed them <span aria-hidden="true">→</span></a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a class="more" href="/open-source/" data-reveal>All open source contributions <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
   <section class="section tight last" id="skills">
     <div class="wrap">
       <h2 class="label" data-reveal>Skills</h2>
@@ -196,6 +218,8 @@ const { experience, projects } = cv;
   .roles ul li { margin: 0.5em 0; }
   .roles ul li::marker { color: var(--teal); }
   .roles ul strong { color: var(--text); font-weight: 600; }
+  .oss-prs { max-width: 860px; margin-bottom: 14px; }
+  #open-source > .wrap > .more { display: inline-block; margin-top: 18px; }
   .stack { margin: 12px 0 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
 
   @media (max-width: 860px) {
