@@ -12,7 +12,7 @@ interface Props {
 const site = 'Vinith Ramaswamy';
 const {
   title,
-  description = 'Vinith Ramaswamy, software engineer in San Jose, CA. B.S. Computer Science and B.S. Data Science, UW–Madison, GPA 3.96. Founder and sole engineer of JustBook.',
+  description = 'Vinith Ramaswamy, software engineer. B.S. Computer Science and B.S. Data Science, UW–Madison, GPA 3.96. Founder and sole engineer of JustBook.',
 } = Astro.props;
 const fullTitle = title ? `${title} · ${site}` : `${site} · Software Engineer`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
