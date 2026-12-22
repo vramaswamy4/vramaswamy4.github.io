@@ -46,9 +46,9 @@ export const contributions: Contribution[] = [
     when: 'Dec 2026',
     language: 'JavaScript',
     short:
-      'My competition-prep drill setup had grown three workarounds, so I traced each one to its cause in an unfamiliar legacy JavaScript codebase and sent three small pull requests. One was merged, and the maintainer implemented a second himself.',
+      'My competition-prep drill setup had grown three workarounds, so I traced each one to its cause in an unfamiliar legacy JavaScript codebase and sent three small pull requests. One was merged, and the maintainer implemented a second.',
     summary:
-      'My competition-prep drill setup had grown three workarounds: a reload helper, a custom "Retry last" button, and a habit of deleting fake solves. I traced each one to its cause in an unfamiliar legacy JavaScript codebase and sent a fix upstream. The Stackmat fix was merged, the maintainer implemented the reload fix in his own commit, and he declined the third because the behavior is by design. I reproduced every problem on the unchanged code before testing a fix, tested the Stackmat fix on simulated signals and then on my own timer, and split the work into three small pull requests to match how the maintainer merges outside changes.',
+      'My competition-prep drill setup had grown three workarounds: a reload helper, a custom "Retry last" button, and a habit of deleting fake solves. I traced each one to its cause in an unfamiliar legacy JavaScript codebase and sent a fix upstream. The Stackmat fix was merged, the maintainer implemented the reload fix in a separate commit, and the third was declined because the behavior is by design. I reproduced every problem on the unchanged code before testing a fix, tested the Stackmat fix on simulated signals and then on my own timer, and split the work into three small pull requests to match how the maintainer merges outside changes.',
     writeup: '/writing/cstimer-input-scrambles/',
     prs: [
       {
