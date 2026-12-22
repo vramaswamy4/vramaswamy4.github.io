@@ -1,6 +1,6 @@
 ---
-title: "Three bug fixes to csTimer, and the workarounds that hid them"
-description: "I opened three bug-fix pull requests to csTimer, the most-used open-source speedcubing timer. Each bug was hiding behind a workaround in my own drill setup: a reload helper, a custom retry button and a habit of deleting fake solves."
+title: "Fixing csTimer instead of working around it"
+description: "I sent three small pull requests to csTimer, the most-used open-source speedcubing timer. One was merged, the maintainer implemented a second, and the third turned out to be by design. Each started as a workaround in my own drill setup."
 date: 2026-12-21
 draft: false
 ---
@@ -9,11 +9,11 @@ import PRList from '../../components/PRList.astro';
 import { contributions } from '../../data/openSource';
 export const cstimer = contributions.find((c) => c.id === 'cstimer');
 
-**TL;DR.** On December 21, 2026 I opened three bug-fix pull requests to [csTimer](https://cstimer.net), the timer most speedcubers keep open in a browser tab, me included. It is open source and maintained by one person. Each pull request fixes a bug I had been working around in my own competition-prep drills: a pasted scramble list lost on every reload, a scramble skipped after going back to the last one, and a Stackmat timer's old result logged as a phantom solve after a reload. All three are open and awaiting review.
+**TL;DR.** On December 21, 2026 I opened three small pull requests to [csTimer](https://cstimer.net), the timer most speedcubers keep open in a browser tab, me included. It is open source and maintained by one person. Each one addressed something I had been working around in my own competition-prep drills: a pasted scramble list lost on every reload, a scramble skipped after going back to the last one, and a Stackmat timer's old result logged as a phantom solve after a reload. The Stackmat fix was [merged](https://github.com/cs0x7f/cstimer/commit/a74c0e719098c1cf07b56fb58838b8d29bb46884), the maintainer [implemented the reload fix](https://github.com/cs0x7f/cstimer/commit/4188e64ca9ac801c48b3c8412db697b2e205a584) in his own commit, and he declined the third: skipping that scramble is how csTimer is designed to work.
 
 <PRList prs={cstimer.prs} />
 
-Three small pull requests, one per bug, so each can be reviewed and merged on its own. Each one describes the bug, the cause in the code, the fix, and the tests, with a before and after for every case.
+Three small pull requests, one per problem, so each could be reviewed on its own. Each one describes the problem, the cause in the code, the fix, and the tests, with a before and after for every case.
 
 ## At a glance
 
@@ -35,7 +35,7 @@ Over a couple of weeks that setup grew three workarounds:
 
 Reading that list back, every item was me working around something the timer should handle. A drill only works if every case shows up exactly once: a lost list, a skipped scramble or a fake time quietly breaks it, and a skipped case could be exactly the weak one the drill exists to find. So I went into csTimer's source to fix the causes.
 
-## Bug 1: the pasted list only lived in memory
+## 1. The pasted list only lived in memory
 
 The pasted scrambles were held in one JavaScript array in `scramble.js`. Nothing saved it, so a reload started with an empty list.
 
@@ -43,15 +43,17 @@ The fix saves the list to the browser's local storage each time a scramble is ta
 
 **Dead end.** The first version saved the list correctly and still lost it on reload. At start-up csTimer runs `cleanLocalStorage()`, which deletes every storage key not on a short allowlist. My new key wasn't on it. One more line fixed it.
 
-## Bug 2: solving the "last" scramble overwrote the current one
+## 2. Solving the "last" scramble overwrote the current one
 
 csTimer keeps two scrambles: the current one and the previous one, which **last** shows. Pressing **next** after **last** correctly returns to the current scramble. But finishing a solve always generated a brand-new scramble, even while the previous one was on screen. The scramble waiting behind it was replaced without ever being shown. With random scrambles nobody would notice; with a drill list, one case silently drops out.
 
-The fix: when a solve finishes while the previous scramble is displayed, go back to the current one, exactly as **next** would.
+My change: when a solve finishes while the previous scramble is displayed, go back to the current one, exactly as **next** would.
+
+**Declined.** The maintainer's answer was short: "That's how the design is here." What I had read as a bug was a choice.
 
 **Dead end.** My first test of this fix said it didn't work. The page was running an old copy of the JavaScript: csTimer installs a service worker for offline use, and the browser had cached the old file. I re-ran every test on a server with caching turned off, on a fresh address, showing each bug on the unchanged code first and then the fix.
 
-## Bug 3: the timer's last result, logged again
+## 3. The timer's last result, logged again
 
 My timer is a [QiYi Timer (Xuanwu Edition)](https://www.thecubicle.com/collections/timing-equipment/products/qiyi-timer-xuanwu-edition), a Stackmat-style timer connected to my Mac's mic input with an aux cable and a headphone splitter. csTimer decodes the timer's audio signal: each packet carries a status letter (running, stopped, a hand on a pad, and so on) and the time on the display.
 
@@ -71,9 +73,9 @@ I did this with Claude Code as a pair: it read through csTimer's source with me,
 
 ## Reflection
 
-**A workaround is a bug report nobody filed.** Each of my three workarounds took a few minutes to build and felt like progress. Together they hid three bugs from everyone else who uses the timer, and from me: I had stopped seeing the problems because I had stopped hitting them. The question I'm keeping is the one that started this: when I build something to get around a tool, is the tool wrong?
+**A workaround is often a bug report nobody filed.** Each of my three workarounds took a few minutes to build and felt like progress. Two of them hid real bugs from everyone else who uses the timer, and from me: I had stopped seeing the problems because I had stopped hitting them. The question I'm keeping is the one that started this: when I build something to get around a tool, is the tool wrong? Once out of three, the answer was no, and asking was the only way to find out.
 
-**The real device beat my best guess.** Before testing with the timer, my explanation for bug 3 was a hand resting on a pad. The simulation agreed, because I wrote the simulation. Ten minutes with the real timer showed something simpler and worse: my QiYi never sends "stopped" at all, so every reload did it. The fix was the same, but the pull request is far more convincing because it describes what a real timer does instead of what I assumed it does.
+**The real device beat my best guess.** Before testing with the timer, my explanation for the fake solves was a hand resting on a pad. The simulation agreed, because I wrote the simulation. Ten minutes with the real timer showed something simpler and worse: my QiYi never sends "stopped" at all, so every reload did it. The fix was the same, but the pull request is far more convincing because it describes what a real timer does instead of what I assumed it does.
 
 **Prove the bug before trusting the fix.** Twice my tests disagreed with the code: once because of the storage allowlist, once because the browser was running stale JavaScript. Both times the habit that caught it was the same: reproduce the bug on the unchanged code first, then show the fix changes that exact result. A fix that passes without a failing "before" hasn't been tested.
 
@@ -81,4 +83,4 @@ I did this with Claude Code as a pair: it read through csTimer's source with me,
 
 ---
 
-The pull requests are open and awaiting review; I will update their status here and on my [open source page](/open-source/) as they move.
+GitHub shows all three pull requests as closed, because the project's history was rewritten a few hours after I opened them. The commits linked at the top are where the two fixes landed. The same list is on my [open source page](/open-source/).
