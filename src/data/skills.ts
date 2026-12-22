@@ -44,6 +44,15 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    title: 'Data science and ML',
+    items: [
+      { name: 'NumPy', icon: 'numpy', used: [CW] },
+      { name: 'pandas', icon: 'pandas', used: [CW] },
+      { name: 'scikit-learn', icon: 'scikitlearn', used: [CW] },
+      { name: 'PyTorch', icon: 'pytorch', used: [CW] },
+    ],
+  },
+  {
     title: 'AI and LLM',
     items: [
       { name: 'LLM evaluation', icon: 'test', used: [AP] },

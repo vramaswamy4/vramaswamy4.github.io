@@ -81,7 +81,7 @@ export const courses: Course[] = [
     used: [{ label: 'JustBook availability engine', href: 'https://github.com/vramaswamy4/justbook-availability-engine' }] },
   { code: 'CS 540', title: 'Introduction to Artificial Intelligence', short: 'Artificial Intelligence', term: 'Fall 2025', credits: 3, grade: 'A', track: 'theory',
     about: 'Knowledge-based search, automatic deduction, knowledge representation with predicate logic, machine learning and probabilistic reasoning, applied to problem solving, games, language, vision and robotics.',
-    skills: ['Search (uninformed, informed, adversarial)', 'Machine learning fundamentals', 'Neural networks', 'Probabilistic reasoning', 'Logic and knowledge representation'] },
+    skills: ['Search (uninformed, informed, adversarial)', 'Machine learning fundamentals', 'Neural networks (PyTorch)', 'Probabilistic reasoning', 'Logic and knowledge representation'] },
 
   // Data science
   { code: 'CS 220', title: 'Data Science Programming I', short: 'Data Sci Programming I', term: 'Spring 2024', credits: 4, grade: 'A', track: 'data', row: 0,
@@ -89,7 +89,7 @@ export const courses: Course[] = [
     skills: ['Python', 'Working with files, JSON and APIs', 'Tabular analysis', 'Plotting'] },
   { code: 'CS 320', title: 'Data Science Programming II', short: 'Data Sci Programming II', term: 'Fall 2024', credits: 4, grade: 'A', track: 'data', row: 0,
     about: 'Intermediate data science in Python: implementing data structures such as graphs to represent datasets, version control and virtual environments for reproducibility, tracing and A/B testing, and basic classification, clustering, optimisation and simulation.',
-    skills: ['Python data structures', 'Reproducible analysis', 'A/B testing', 'Classification and clustering', 'Simulation', 'Visual communication'] },
+    skills: ['Python data structures', 'NumPy, pandas and scikit-learn', 'Reproducible analysis', 'A/B testing', 'Classification and clustering', 'Simulation', 'Visual communication'] },
   { code: 'STAT 240', title: 'Data Science Modeling I', short: 'DS Modeling I', term: 'Fall 2024', credits: 4, grade: 'A', track: 'data', row: 1,
     about: 'Reproducible data management, modelling and inference in R through case studies: data wrangling, graphics, probability and the binomial and normal distributions, one- and two-sample inference, simple linear regression, and reports in R Markdown.',
     skills: ['R', 'Data wrangling', 'Statistical inference', 'Linear regression', 'R Markdown'] },
